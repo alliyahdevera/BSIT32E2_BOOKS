@@ -70,8 +70,22 @@ namespace Booksd.Controllers
 
         // PUT api/<BooksController>/5
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        public IActionResult Put(int id, [FromBody] PUTBookDTO? dto)
         {
+            var book = BookStore.Books.FirstOrDefault(b => b.Id == id);
+            if (book == null)
+                return NotFound(new { error = "Book not found" });
+
+            if (string.IsNullOrWhiteSpace(dto?.Title))
+                return BadRequest(new { error = "title is required" });
+            if (string.IsNullOrWhiteSpace(dto.Author))
+                return BadRequest(new { error = "author is required" });
+
+            book.Title = dto.Title.Trim();
+            book.Author = dto.Author.Trim();
+            book.Genre = dto.Genre?.Trim() ?? string.Empty;
+
+            return Ok(book);
         }
 
         // DELETE api/<BooksController>/5
