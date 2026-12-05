@@ -1,4 +1,5 @@
-﻿using Booksd.Data;
+﻿using System.Drawing.Text;
+using Booksd.Data;
 using Booksd.DTO;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,12 +11,18 @@ namespace Booksd.Controllers
     [ApiController]
     public class BooksController : ControllerBase
     {
+        private readonly AppDbContext _context;
+        public BooksController(AppDbContext context)
+        {
+            _context = context;
+        }
         // GET: api/<BooksController>
         [HttpGet]
         public IActionResult GetAll()
         {
-            return Ok(BookStore.Books);
+            return Ok(_context.Books);
         }
+
 
         // 3. GET /api/books/search?query=&genre= -> 200 Book[]
         [HttpGet("search")]
@@ -33,7 +40,7 @@ namespace Booksd.Controllers
             if (!string.IsNullOrEmpty(g) && !g.Equals("All", StringComparison.OrdinalIgnoreCase))
                 result = result.Where(b => b.Genre == g);
 
-            return Ok(result.ToList());
+            return Ok(_context.Books.ToList());   
         }
 
 
@@ -85,20 +92,20 @@ namespace Booksd.Controllers
             book.Author = dto.Author.Trim();
             book.Genre = dto.Genre?.Trim() ?? string.Empty;
 
-            return Ok(book);
+            return Ok(_context);
         }
 
         // DELETE api/<BooksController>/5
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)
         {
-            var book = BookStore.Books.FirstOrDefault(b => b.Id == id);
+            var book = _context.Books.FirstOrDefault(b => b.Id == id);
             if (book == null)
             {
                 return NotFound();
             }
 
-            BookStore.Books.Remove(book);
+            _context.Books.Remove(book);
             return NoContent(); 
         }
     }
