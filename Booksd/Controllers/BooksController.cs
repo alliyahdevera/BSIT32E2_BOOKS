@@ -76,8 +76,16 @@ namespace Booksd.Controllers
 
         // DELETE api/<BooksController>/5
         [HttpDelete("{id}")]
-        public void Delete(int id)
+        public IActionResult Delete(int id)
         {
+            var book = BookStore.Books.FirstOrDefault(b => b.Id == id);
+            if (book == null)
+            {
+                return NotFound();
+            }
+
+            BookStore.Books.Remove(book);
+            return NoContent(); 
         }
     }
 }
