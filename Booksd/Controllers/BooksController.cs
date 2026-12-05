@@ -45,9 +45,27 @@ namespace Booksd.Controllers
         }
 
         // POST api/<BooksController>
+        // 2. POST /api/books -> 201 Book | 400 { error }
         [HttpPost]
-        public void Post([FromBody] string value)
+        public IActionResult Post([FromBody] POSTBookDTO? dto)
         {
+            if (string.IsNullOrWhiteSpace(dto?.Title))
+                return BadRequest(new { error = "title is required" });
+            if (string.IsNullOrWhiteSpace(dto.Author))
+                return BadRequest(new { error = "author is required" });
+
+            var book = new GETBookDTO
+            {
+                Id = BookStore.Books.Count == 0 ? 1 : BookStore.Books.Max(b => b.Id) + 1,
+                Title = dto.Title.Trim(),
+                Author = dto.Author.Trim(),
+                Genre = dto.Genre?.Trim() ?? string.Empty,
+                IsBorrowed = false,
+                BorrowerName = null
+            };
+
+            BookStore.Books.Add(book);
+            return Created($"/api/books/{book.Id}", book);
         }
 
         // PUT api/<BooksController>/5

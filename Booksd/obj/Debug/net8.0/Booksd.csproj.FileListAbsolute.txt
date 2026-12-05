@@ -30,3 +30,4 @@ C:\Users\albert\Downloads\Deveraa\Booksd\Booksd\obj\Debug\net8.0\refint\Booksd.d
 C:\Users\albert\Downloads\Deveraa\Booksd\Booksd\obj\Debug\net8.0\Booksd.pdb
 C:\Users\albert\Downloads\Deveraa\Booksd\Booksd\obj\Debug\net8.0\Booksd.genruntimeconfig.cache
 C:\Users\albert\Downloads\Deveraa\Booksd\Booksd\obj\Debug\net8.0\ref\Booksd.dll
+C:\Users\albert\Downloads\Deveraa\Booksd\Booksd\obj\Debug\net8.0\Booksd.sourcelink.json
